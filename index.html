@@ -33,12 +33,39 @@ button:disabled{opacity:.48;cursor:default} .work{background:white;border:1px so
 .plan{border-bottom:1px solid var(--line);padding:11px clamp(12px,3vw,22px);display:flex;align-items:end;gap:8px 10px;flex-wrap:wrap;background:#f3f6fb}.plan label{display:grid;gap:3px;font-size:.78rem;color:var(--muted)}.plan select{color:var(--ink);font-size:.88rem}.plan button{font-size:.85rem}.progress{font-weight:700;font-size:.89rem}.mode-caption{color:var(--muted);font-size:.79rem;margin-top:1px}.actions .sign{padding-inline:8px;font-weight:700}.next{font-size:.88rem}.foot-complete{justify-content:flex-start}.foot-complete #reset{margin-left:auto}
 @media(max-width:420px){.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.plan select{width:100%;padding-inline:7px}.plan button{grid-column:1/-1;justify-self:start;border-color:#d2dceb;background:white}.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.controls input{width:47px}.controls .action{font-size:.81rem;padding-inline:7px}.controls .sign{padding-inline:5px}}
 .apphead h1{color:#f8fbff}.apphead small,.privacy{color:#e0ebf8}.headerlink{background:#2d4f75;border-color:#a6b9d2;color:#f8fbff}.headerlink:hover{background:#3b628a}.quiet:disabled{color:#4c5e75}.work .side{background:#f5f8fc}.work .mathdone .side{background:#e5effc}.term:not(:disabled){background:#fff}
+.menu-sheet{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(14px,3vw,24px);box-shadow:0 6px 24px #06102030}
+.menu-sheet h2{margin:0 0 7px;font-size:clamp(19px,4vw,26px)}.menu-sheet p{margin:0 0 10px}.menu-options{display:grid;gap:10px;margin-top:14px}.menu-choice{display:block;width:100%;text-align:left;padding:13px 15px;color:#173555;border:1px solid #a7b9d1;background:#f1f5fb;border-radius:12px}
+.menu-choice strong,.menu-choice span{display:block}.menu-choice span{font-size:.85rem;color:#465d79;margin-top:4px}.menu-choice:hover,.num-cell:hover{background:#e4edf8}
+.menu-top,.list-actions{display:flex;gap:7px 10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.menu-tool{min-height:44px}.menu-top label{display:flex;gap:8px;align-items:center;font-size:.88rem}.mode-form{display:flex;flex-wrap:wrap;align-items:end;gap:8px 10px}.mode-form label{display:grid;gap:4px;font-size:.85rem}.mode-form select{max-width:100%}
+.number-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}.num-cell{width:100%;min-width:0;padding:3px 1px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;gap:2px}
+.num-cell.done{background:#d9e9fa;border-color:#587ca5;color:#173b63;font-weight:700}.num-cell.done:hover{background:#c9e1fa}.num-cell .tick{font-size:.72rem}.list-summary{font-weight:700}.plainlink{font-size:.88rem}
+.work-nav{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:5px clamp(12px,3vw,22px);background:#f3f6fb;border-bottom:1px solid var(--line)}.work-nav button{min-height:44px}
+@media(max-width:360px){.number-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.menu-top select{max-width:163px}}
 </style>
 <main>
-<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v9</small><h1>一手ずつ、方程式</h1></div><a class="headerlink" href="./help.html">使い方</a></header>
+<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v10</small><h1>一手ずつ、方程式</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
 <p id="preview" class="hint notice" role="status">式が表示されない場合は、ファイルをダウンロードして Chrome または Edge で開いてください。</p>
-<section class="work" aria-label="方程式の練習">
-<form class="plan" id="plan"><label>モード<select id="mode"><option value="100">順番に練習</option><option value="5">ランダム 5問</option><option value="10">ランダム 10問</option></select></label><label>単元<select id="unit"><option value="0">移項と整理</option><option value="1">分数の方程式</option><option value="2">負の数を含む式</option><option value="3">分母が異なる式</option><option value="all" disabled>全単元ミックス</option></select></label><button class="quiet" type="submit">始める</button></form>
+<section id="home" class="menu-sheet" aria-labelledby="home-title">
+<h2 id="home-title" tabindex="-1">練習方法を選ぶ</h2><p class="muted">どちらから始める？</p>
+<div class="menu-options">
+<button id="home-sequence" class="menu-choice" type="button"><strong>100問練習</strong><span>単元を選んで、問題番号から始める</span></button>
+<button id="home-random" class="menu-choice" type="button"><strong>ランダムチャレンジ</strong><span>単元別・全単元ミックスで、5問か10問</span></button>
+</div></section>
+<section id="catalog" class="menu-sheet" aria-labelledby="catalog-title" hidden>
+<div class="menu-top"><button id="catalog-home" class="quiet" type="button">← 練習方法に戻る</button></div>
+<h2 id="catalog-title" tabindex="-1">100問練習</h2>
+<div class="menu-top"><label>単元<select id="catalog-unit"><option value="0">移項と整理</option><option value="1">分数の方程式</option><option value="2">負の数を含む式</option><option value="3">分母が異なる式</option></select></label></div>
+<p class="list-summary" id="catalog-summary" aria-live="polite"></p><p class="muted" id="storage-notice" hidden>このブラウザーでは完了の印が残りません。</p>
+<div class="list-actions"><button id="resume" class="primary" type="button">最初の未完了から</button></div>
+<p class="muted">✓ は解けた問題です。どの番号からでも始められます。</p>
+<div id="number-grid" class="number-grid" aria-label="問題番号一覧"></div>
+</section>
+<section id="random" class="menu-sheet" aria-labelledby="random-title" hidden>
+<div class="menu-top"><button id="random-home" class="quiet" type="button">← 練習方法に戻る</button></div>
+<h2 id="random-title" tabindex="-1">ランダムチャレンジ</h2><p class="muted">出題する単元と問題数を選ぼう。</p>
+<form id="plan" class="mode-form"><label>単元<select id="unit"><option value="all">全単元ミックス</option><option value="0">移項と整理</option><option value="1">分数の方程式</option><option value="2">負の数を含む式</option><option value="3">分母が異なる式</option></select></label><label>問題数<select id="mode"><option value="5">5問</option><option value="10">10問</option></select></label><button class="primary" type="submit">始める</button></form></section>
+<section id="exercise" class="work" aria-label="方程式の練習" hidden>
+<div class="work-nav"><button id="exercise-back" class="quiet" type="button">← 問題一覧</button><button id="exercise-home" class="quiet" type="button">練習方法に戻る</button></div>
 <div class="top"><div><p id="progress" class="progress" aria-live="polite"></p><p id="mode-caption" class="mode-caption"></p></div><button id="undo" class="quiet" type="button">1つ前に戻す</button></div>
 <div class="stage"><div id="eq" class="math" aria-label="いまの式"></div>
 <div id="context" class="context"><p id="move-help" class="muted">項をタップして移項。同じ辺の同類項を2つ選んで整理。</p><p id="msg" class="message" role="status"></p></div></div>
@@ -85,6 +112,32 @@ if(typeof document!=="undefined"){
  }
  const loadEquation=({e})=>e.map(side=>side.map(t=>T(...t)));
  let runType=100,chosenUnit=0,queue=makeRun(runType,chosenUnit),idx=0,e=loadEquation(queue[0]),history=[],sel=null,h=0;
+ const completed=unitNames.map(()=>new Set());
+ const progressPrefix="equation-practice:v1:done:";
+ const progressKey=(u,i)=>progressPrefix+u+":"+i;
+ let storageOK=true;
+ try{
+  for(let u=0;u<problems.length;u++)for(let i=0;i<problems[u].length;i++){
+   if(localStorage.getItem(progressKey(u,i))==="1")completed[u].add(i);
+  }
+ }catch(_){storageOK=false;}
+ function remember(u,i){
+  const wasDone=completed[u].has(i);
+  completed[u].add(i);
+  if(wasDone&&storageOK)return;
+  try {localStorage.setItem(progressKey(u,i),"1"); storageOK=true;}
+  catch(_){storageOK=false;}
+ }
+ window.addEventListener("storage",ev=>{
+  if(typeof ev.key!=="string"||!ev.key.startsWith(progressPrefix)||ev.newValue!=="1")return;
+  const pair=ev.key.slice(progressPrefix.length).split(":");
+  if(pair.length!==2||!pair.every(s=>/^(0|[1-9][0-9]*)$/.test(s)))return;
+  const [u,i]=pair.map(Number);
+  if(!problems[u]||i>=problems[u].length)return;
+  completed[u].add(i);
+  if(!$("catalog").hidden)refreshCatalog();
+ });
+ let catalogUnit=0;
  function draw(msg="",focus=null){
   const done=solved(e);
   $("eq").classList.toggle("mathdone",done);$("context").classList.toggle("done",done);
@@ -110,7 +163,7 @@ if(typeof document!=="undefined"){
   }
   $("progress").textContent="第 "+(idx+1)+" 問 / "+queue.length+" 問";
   $("mode-caption").textContent=(runType===100?"順番に練習":"ランダム "+runType+"問")+" ｜ "+unitNames[queue[idx].u];
-  $("next").hidden=!done;$("next").textContent=idx+1<queue.length?"次の問題":"同じ設定でもう一度";
+  $("next").hidden=!done;$("next").textContent=runType===100&&completed[chosenUnit].size===100?"問題一覧に戻る":idx+1<queue.length?"次の問題":runType!==100?"同じ設定でもう一度":"最初の未完了へ";
   $("foot").classList.toggle("foot-complete",done);
   $("ops").hidden=done;$("hint").hidden=done;
   $("undo").disabled=history.length===0;$("hint").textContent=h===0?"ヒントを見る":h===1?"具体的な一手を見る":"ヒントを閉じる";
@@ -120,13 +173,52 @@ if(typeof document!=="undefined"){
  }
  function change(z,msg){history.push(e);e=z;sel=null;h=0;
   const done=solved(e),last=idx+1===queue.length;
-  draw(msg+(done?(last?(runType===100?"　100問クリア！":"　"+runType+"問クリア！"):"　解けました！"):""));
+  if(done&&runType===100)remember(chosenUnit,idx);
+  const allDone=runType===100?completed[chosenUnit].size===100:last;
+  draw(msg+(done?(allDone?"　"+runType+"問クリア！":"　解けました！"):"")+(done&&runType===100&&!storageOK?"　完了の印はこの画面を閉じると残りません。":""));
  }
  function reset(msg){e=loadEquation(queue[idx]);history=[];sel=null;h=0;$("num").value="";draw(msg)}
- function start(count,unit){runType=count;chosenUnit=unit;queue=makeRun(count,unit);idx=0;reset("");}
- $("mode").onchange=()=>{const fixed=$("mode").value==="100";$("unit").querySelector('option[value="all"]').disabled=fixed;if(fixed&&$("unit").value==="all")$("unit").value="0";};
+ function show(screen,focus){
+  for(const k of ["home","catalog","random","exercise"])$(k).hidden=k!==screen;
+  if(focus)$(focus).focus();window.scrollTo(0,0);
+ }
+ function firstUnfinished(u){return problems[u].findIndex((_,i)=>!completed[u].has(i));}
+ function refreshCatalog(){
+  const root=$("number-grid");root.replaceChildren();
+  const done=completed[catalogUnit],missing=firstUnfinished(catalogUnit);
+  $("catalog-unit").value=String(catalogUnit);
+  $("catalog-summary").textContent="完了 "+done.size+" / 100 問";
+  $("storage-notice").hidden=storageOK;
+  $("resume").textContent=missing<0?"全100問クリア":"最初の未完了から（第"+(missing+1)+"問）";
+  $("resume").disabled=missing<0;
+  for(let i=0;i<100;i++){
+   const b=document.createElement("button");b.type="button";b.className="num-cell"+(done.has(i)?" done":"");
+   b.setAttribute("aria-label","第"+(i+1)+"問"+(done.has(i)?"、完了":"、未完了"));
+   b.append(document.createTextNode(String(i+1)));
+   if(done.has(i)){const tick=document.createElement("span");tick.className="tick";tick.textContent="✓";tick.setAttribute("aria-hidden","true");b.append(tick);}
+   b.onclick=()=>start(100,catalogUnit,i);root.append(b);
+  }
+ }
+ function openCatalog(){refreshCatalog();show("catalog","catalog-title");}
+ function start(count,unit,from=0){
+  runType=count;chosenUnit=unit;queue=makeRun(count,unit);idx=from;reset("");
+  $("exercise-back").textContent=count===100?"← 問題一覧":"← チャレンジ設定";show("exercise");
+  $("progress").setAttribute("tabindex","-1");$("progress").focus();
+ }
+ $("home-sequence").onclick=openCatalog;
+ $("home-random").onclick=()=>show("random","random-title");
+ $("catalog-home").onclick=$("random-home").onclick=$("exercise-home").onclick=()=>show("home","home-title");
+ $("catalog-unit").onchange=()=>{catalogUnit=Number($("catalog-unit").value);refreshCatalog();};
+ $("resume").onclick=()=>{const i=firstUnfinished(catalogUnit);if(i>=0)start(100,catalogUnit,i);};
+ $("exercise-back").onclick=()=>{if(runType===100){catalogUnit=chosenUnit;openCatalog();}else show("random","random-title");};
  $("plan").onsubmit=ev=>{ev.preventDefault();const v=$("unit").value;start(Number($("mode").value),v==="all"?v:Number(v));};
- $("next").onclick=()=>{if(!solved(e))return;if(idx+1<queue.length){idx++;reset("");}else start(runType,chosenUnit);};
+ $("next").onclick=()=>{
+  if(!solved(e))return;
+  if(runType===100&&completed[chosenUnit].size===100){catalogUnit=chosenUnit;openCatalog();return;}
+  if(idx+1<queue.length){idx++;reset("");window.scrollTo(0,0);$("progress").focus();return;}
+  if(runType!==100){start(runType,chosenUnit);return;}
+  start(100,chosenUnit,firstUnfinished(chosenUnit));
+ };
  $("sign").onclick=()=>{const n=$("num");const s=n.value.trim().replace(/^[−－]/,"-");n.value=s.startsWith("-")?s.slice(1):"-"+s;n.focus();};
  $("swap").onclick=()=>{if(!solved(e))change(swap(e),"両辺を入れ替えました。")};
  $("reset").onclick=()=>reset("最初の式に戻しました。");
