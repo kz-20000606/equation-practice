@@ -30,19 +30,22 @@ button:disabled{opacity:.48;cursor:default} .work{background:white;border:1px so
 @media(max-width:420px){.top,.actions,.foot{gap:5px 8px}.stage{padding:13px 11px}.controls{gap:5px}.controls input{width:60px}.controls button{padding-inline:8px}.swap{margin-left:0}.quiet{padding-inline:6px}}
 @media(max-width:350px){.chooser select{max-width:185px}.term{padding-inline:3px;min-width:40px}}
 .apphead{display:flex;align-items:center;justify-content:space-between;gap:6px}.headerlink{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;border-radius:9px;border:1px solid #b7c7bd;background:#fff;color:var(--accent);font-size:.83rem;font-weight:650;text-decoration:none}.headerlink:focus-visible{outline:3px solid #b47720;outline-offset:2px}
+.plan{border-bottom:1px solid var(--line);padding:11px clamp(12px,3vw,22px);display:flex;align-items:end;gap:8px 10px;flex-wrap:wrap;background:#f9faf8}.plan label{display:grid;gap:3px;font-size:.78rem;color:var(--muted)}.plan select{color:var(--ink);font-size:.88rem}.plan button{font-size:.85rem}.progress{font-weight:700;font-size:.89rem}.mode-caption{color:var(--muted);font-size:.79rem;margin-top:1px}.actions .sign{padding-inline:8px;font-weight:700}.next{font-size:.88rem}.foot-complete{justify-content:flex-start}.foot-complete #reset{margin-left:auto}
+@media(max-width:420px){.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.plan select{width:100%;padding-inline:7px}.plan button{grid-column:1/-1;justify-self:start;border-color:#d7e0da;background:white}.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.controls input{width:47px}.controls .action{font-size:.81rem;padding-inline:7px}.controls .sign{padding-inline:5px}}
 </style>
 <main>
-<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v7</small><h1>一手ずつ、方程式</h1></div><a class="headerlink" href="./help.html">使い方</a></header>
+<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v8</small><h1>一手ずつ、方程式</h1></div><a class="headerlink" href="./help.html">使い方</a></header>
 <p id="preview" class="hint notice" role="status">式が表示されない場合は、ファイルをダウンロードして Chrome または Edge で開いてください。</p>
 <section class="work" aria-label="方程式の練習">
-<div class="top"><label class="chooser">問題 <select id="pick"><option>1｜移項と整理</option><option>2｜分数の方程式</option><option>3｜負の数を含む式</option><option>4｜分母が異なる式</option></select></label><button id="undo" class="quiet" type="button">1つ前に戻す</button></div>
+<form class="plan" id="plan"><label>モード<select id="mode"><option value="100">順番に練習</option><option value="5">ランダム 5問</option><option value="10">ランダム 10問</option></select></label><label>単元<select id="unit"><option value="0">移項と整理</option><option value="1">分数の方程式</option><option value="2">負の数を含む式</option><option value="3">分母が異なる式</option><option value="all" disabled>全単元ミックス</option></select></label><button class="quiet" type="submit">始める</button></form>
+<div class="top"><div><p id="progress" class="progress" aria-live="polite"></p><p id="mode-caption" class="mode-caption"></p></div><button id="undo" class="quiet" type="button">1つ前に戻す</button></div>
 <div class="stage"><div id="eq" class="math" aria-label="いまの式"></div>
 <div id="context" class="context"><p id="move-help" class="muted">項をタップして移項。同じ辺の同類項を2つ選んで整理。</p><p id="msg" class="message" role="status"></p></div></div>
-<div id="ops" class="actions"><label class="action-label" for="num">両辺の操作</label><div class="controls"><input id="num" type="text" inputmode="numeric" maxlength="5" placeholder="6" aria-label="かける数・割る数"><button id="mul" type="button" class="action primary">両辺にかける</button><button id="div" type="button" class="action">両辺を割る</button></div><button id="swap" class="quiet swap" type="button">両辺を入れ替える</button></div>
-<div class="foot"><button id="hint" class="hintBtn" type="button">ヒントを見る</button><button id="reset" class="quiet" type="button">この問題をやり直す</button><p id="hinttext" class="hint" aria-live="polite" hidden></p></div>
+<div id="ops" class="actions"><label class="action-label" for="num">両辺の操作</label><div class="controls"><input id="num" type="text" inputmode="numeric" maxlength="5" placeholder="6" aria-label="かける数・割る数"><button id="sign" type="button" class="action sign" aria-label="入力した数の符号を切り替える">±</button><button id="mul" type="button" class="action primary">両辺にかける</button><button id="div" type="button" class="action">両辺を割る</button></div><button id="swap" class="quiet swap" type="button">両辺を入れ替える</button></div>
+<div class="foot" id="foot"><button id="next" class="primary next" type="button" hidden>次の問題</button><button id="hint" class="hintBtn" type="button">ヒントを見る</button><button id="reset" class="quiet" type="button">この問題をやり直す</button><p id="hinttext" class="hint" aria-live="polite" hidden></p></div>
 </section>
 <p class="muted privacy">氏名・成績は入力・保存しません。</p></main>
-<script>
+<script src="./problem-bank.js"></script><script>
 "use strict";
 const T=(x,n,d=1)=>[x,BigInt(n),BigInt(d)], abs=n=>n<0n?-n:n;
 const gcd=(a,b)=>b===0n?abs(a):gcd(b,a%b);
@@ -50,11 +53,7 @@ const reduce=([x,n,d])=>{if(d<0n){n=-n;d=-d}const f=gcd(n,d);return[x,n/f,d/f]};
 const scale=(e,n,d)=>e.map(s=>s.map(([x,a,b])=>reduce([x,a*n,b*d])));
 const transpose=(e,s,i)=>{let z=e.map(side=>side.slice());const [x,n,d]=z[s].splice(i,1)[0];z[1-s].push([x,-n,d]);return z};
 const combine=(e,s,i,j)=>{let z=e.map(side=>side.slice());[i,j]=i<j?[i,j]:[j,i];const [x,a,b]=z[s][i],[y,c,d]=z[s][j];if(x!==y)return e;const n=reduce([x,a*d+c*b,b*d]);z[s].splice(j,1);if(n[1]===0n)z[s].splice(i,1);else z[s][i]=n;return z};
-const problems=[
-[[T(1,3),T(0,2)],[T(1,1),T(0,6)]],
-[[T(1,1,2),T(0,1,3)],[T(1,1,6),T(0,1)]],
-[[T(0,7),T(1,-2)],[T(1,1),T(0,1)]],
-[[T(1,1,3),T(0,-1,2)],[T(1,1,6),T(0,1)]]];
+const problems=globalThis.equationBank;
 const solved=e=>e[0].length===1&&e[0][0][0]===1&&e[0][0][1]===1n&&e[0][0][2]===1n&&(e[1].length===0||(e[1].length===1&&e[1][0][0]===0));
 const swap=e=>[e[1],e[0]];
 const lcm=(a,b)=>a/gcd(a,b)*b;
@@ -75,7 +74,16 @@ function termLabel([x,n,d],i){return fmt([x,n,d],i,true)}
 if(typeof module!=="undefined")module.exports={T,scale,transpose,combine,problems,solved,hints,fmt};
 if(typeof document!=="undefined"){
  const $=id=>document.getElementById(id);
- let idx=0,e=problems[0],history=[],sel=null,h=0;
+ const unitNames=["移項と整理","分数の方程式","負の数を含む式","分母が異なる式"];
+ const randomize=(items)=>{const out=items.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out;};
+ function makeRun(count,unit){
+  const take=(u,k)=>randomize(problems[u]).slice(0,k).map(e=>({u,e}));
+  if(count===100)return problems[unit].map(e=>({u:unit,e}));
+  if(unit!=="all")return take(unit,count);
+  const order=randomize([0,1,2,3]);return randomize(order.flatMap((u,i)=>take(u,Math.floor(count/4)+(i<count%4?1:0))));
+ }
+ const loadEquation=({e})=>e.map(side=>side.map(t=>T(...t)));
+ let runType=100,chosenUnit=0,queue=makeRun(runType,chosenUnit),idx=0,e=loadEquation(queue[0]),history=[],sel=null,h=0;
  function draw(msg="",focus=null){
   const done=solved(e);
   $("eq").classList.toggle("mathdone",done);$("context").classList.toggle("done",done);
@@ -99,15 +107,26 @@ if(typeof document!=="undefined"){
    target.onclick=()=>{if(sel&&sel.s!==s)change(transpose(e,sel.s,sel.i),termLabel(e[sel.s][sel.i],0)+"を移項しました。")};
    area.append(target);$("eq").append(area);
   }
+  $("progress").textContent="第 "+(idx+1)+" 問 / "+queue.length+" 問";
+  $("mode-caption").textContent=(runType===100?"順番に練習":"ランダム "+runType+"問")+" ｜ "+unitNames[queue[idx].u];
+  $("next").hidden=!done;$("next").textContent=idx+1<queue.length?"次の問題":"同じ設定でもう一度";
+  $("foot").classList.toggle("foot-complete",done);
   $("ops").hidden=done;$("hint").hidden=done;
   $("undo").disabled=history.length===0;$("hint").textContent=h===0?"ヒントを見る":h===1?"具体的な一手を見る":"ヒントを閉じる";
   $("hinttext").hidden=done||h===0;$("hinttext").textContent=!done&&h?hints(e)[h-1]:"";
   $("msg").textContent=msg;
   if(focus)$(focus)?.focus();
  }
- function change(z,msg){history.push(e);e=z;sel=null;h=0;draw(msg+(solved(e)?"　解けました！":""))}
- function reset(msg){e=problems[idx];history=[];sel=null;h=0;$("num").value="";draw(msg)}
- $("pick").onchange=()=>{idx=$("pick").selectedIndex;reset("")};
+ function change(z,msg){history.push(e);e=z;sel=null;h=0;
+  const done=solved(e),last=idx+1===queue.length;
+  draw(msg+(done?(last?(runType===100?"　100問クリア！":"　"+runType+"問クリア！"):"　解けました！"):""));
+ }
+ function reset(msg){e=loadEquation(queue[idx]);history=[];sel=null;h=0;$("num").value="";draw(msg)}
+ function start(count,unit){runType=count;chosenUnit=unit;queue=makeRun(count,unit);idx=0;reset("");}
+ $("mode").onchange=()=>{const fixed=$("mode").value==="100";$("unit").querySelector('option[value="all"]').disabled=fixed;if(fixed&&$("unit").value==="all")$("unit").value="0";};
+ $("plan").onsubmit=ev=>{ev.preventDefault();const v=$("unit").value;start(Number($("mode").value),v==="all"?v:Number(v));};
+ $("next").onclick=()=>{if(!solved(e))return;if(idx+1<queue.length){idx++;reset("");}else start(runType,chosenUnit);};
+ $("sign").onclick=()=>{const n=$("num");const s=n.value.trim().replace(/^[−－]/,"-");n.value=s.startsWith("-")?s.slice(1):"-"+s;n.focus();};
  $("swap").onclick=()=>{if(!solved(e))change(swap(e),"両辺を入れ替えました。")};
  $("reset").onclick=()=>reset("最初の式に戻しました。");
  $("undo").onclick=()=>{if(history.length){e=history.pop();sel=null;h=0;draw("1つ前の式に戻しました。")}};
