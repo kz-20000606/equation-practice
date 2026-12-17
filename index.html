@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>一手ずつ、方程式</title>
-<meta name="theme-color" content="#215747"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#2d4f75"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}
-:root{color-scheme:light;--ink:#172e29;--muted:#4f625c;--paper:#f4f6f2;--line:#d7e0da;--accent:#215747;--soft:#f2f7f3;--white:#fff}
+:root{color-scheme:light;--ink:#16263d;--muted:#465d79;--paper:#355371;--line:#d2dceb;--accent:#2d4f75;--soft:#eff4fa;--white:#fff}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
 main{max-width:690px;margin:auto;padding:clamp(14px,4vw,36px)}
 header{margin:0 0 16px}header small{color:var(--muted);font-size:.78rem;letter-spacing:.09em}h1{font-size:clamp(24px,5.2vw,36px);letter-spacing:-.025em;margin:3px 0 0;line-height:1.3}
-p{margin:0}button,input,select{font:inherit;color:inherit}button,select,input{min-width:0;min-height:44px;border-radius:9px;border:1px solid #899e92;background:white;padding:7px 11px}
-button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b47720;outline-offset:2px}
-button:disabled{opacity:.48;cursor:default} .work{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 24px #23362e0c;overflow:hidden}
+p{margin:0}button,input,select{font:inherit;color:inherit}button,select,input{min-width:0;min-height:44px;border-radius:9px;border:1px solid #7e90aa;background:white;padding:7px 11px}
+button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bc781c;outline-offset:2px}
+button:disabled{opacity:.48;cursor:default} .work{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 6px 24px #0610203d;overflow:hidden}
 .top,.actions,.foot{padding:12px clamp(12px,3vw,22px);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .top{justify-content:space-between;border-bottom:1px solid var(--line)}.chooser{display:flex;align-items:center;gap:8px;font-size:.875rem;min-width:0;max-width:100%}.chooser select{font-size:.925rem;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .quiet{border-color:transparent;color:var(--accent);background:transparent;font-size:.875rem}.quiet:not(:disabled):hover{background:var(--soft)}
@@ -18,23 +18,24 @@ button:disabled{opacity:.48;cursor:default} .work{background:white;border:1px so
 .side{background:var(--soft);border-radius:11px;min-width:0;min-height:72px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px}
 .terms{display:flex;gap:4px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:clamp(21px,5.2vw,29px);min-height:56px;max-width:100%}
 .term{padding:3px 7px;font-family:Georgia,serif;min-width:44px;max-width:100%;line-height:1.27;overflow-wrap:anywhere;border:1px solid transparent;background:transparent}
-.term:not(:disabled){border-color:#dae4dd;background:#ffffffb5}.term:not(:disabled):hover{background:white;border-color:var(--line)}.term[aria-pressed=true]:not(:disabled),.term[aria-pressed=true]:hover{background:var(--accent);color:white;border-color:var(--accent)}
+.term:not(:disabled){border-color:#d7e1ef;background:#ffffffb5}.term:not(:disabled):hover{background:white;border-color:var(--line)}.term[aria-pressed=true]:not(:disabled),.term[aria-pressed=true]:hover{background:var(--accent);color:white;border-color:var(--accent)}
 .term:disabled{opacity:1}.target{font-size:.81rem;background:white;color:var(--accent)}.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.04;padding-inline:2px;max-width:100%}.frac span:first-child{border-bottom:1px solid currentColor}
 .equals{display:grid;place-items:center;height:72px;line-height:1;font-family:Georgia,serif;font-size:clamp(19px,5vw,29px)}
 .context{display:grid;gap:4px;margin-top:12px;min-height:48px}.muted{font-size:.83rem;color:var(--muted)}.message{color:var(--accent);font-weight:650;font-size:.9rem;min-height:1.45em}
-.mathdone .side{background:#e7f3e8}.mathdone .term{font-weight:bold}.context.done .message{font-size:1.05rem}
-.actions{border-top:1px solid var(--line);background:#f9faf8}.action-label{flex-basis:100%;font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.05em}.controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.controls input{width:66px}
-.action{font-size:.875rem;border-color:#8ea59a}.primary{color:white;background:var(--accent);border-color:var(--accent)}.swap{margin-left:auto}
-.foot{justify-content:space-between;border-top:1px solid var(--line)}.hintBtn{font-size:.875rem;color:var(--accent);background:var(--soft);border-color:#b7c7bd;font-weight:650}
+.mathdone .side{background:#e9f2fb}.mathdone .term{font-weight:bold}.context.done .message{font-size:1.05rem}
+.actions{border-top:1px solid var(--line);background:#f3f6fb}.action-label{flex-basis:100%;font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.05em}.controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.controls input{width:66px}
+.action{font-size:.875rem;border-color:#8498b3}.primary{color:white;background:var(--accent);border-color:var(--accent)}.swap{margin-left:auto}
+.foot{justify-content:space-between;border-top:1px solid var(--line)}.hintBtn{font-size:.875rem;color:var(--accent);background:var(--soft);border-color:#a6b9d3;font-weight:650}
 .hint{color:#60451c;background:#fff5dd;padding:9px 12px;border-radius:9px;font-size:.875rem}.foot .hint{flex-basis:100%;margin-top:0}.notice{margin-bottom:10px}.privacy{margin-top:11px}
 @media(max-width:420px){.top,.actions,.foot{gap:5px 8px}.stage{padding:13px 11px}.controls{gap:5px}.controls input{width:60px}.controls button{padding-inline:8px}.swap{margin-left:0}.quiet{padding-inline:6px}}
 @media(max-width:350px){.chooser select{max-width:185px}.term{padding-inline:3px;min-width:40px}}
-.apphead{display:flex;align-items:center;justify-content:space-between;gap:6px}.headerlink{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;border-radius:9px;border:1px solid #b7c7bd;background:#fff;color:var(--accent);font-size:.83rem;font-weight:650;text-decoration:none}.headerlink:focus-visible{outline:3px solid #b47720;outline-offset:2px}
-.plan{border-bottom:1px solid var(--line);padding:11px clamp(12px,3vw,22px);display:flex;align-items:end;gap:8px 10px;flex-wrap:wrap;background:#f9faf8}.plan label{display:grid;gap:3px;font-size:.78rem;color:var(--muted)}.plan select{color:var(--ink);font-size:.88rem}.plan button{font-size:.85rem}.progress{font-weight:700;font-size:.89rem}.mode-caption{color:var(--muted);font-size:.79rem;margin-top:1px}.actions .sign{padding-inline:8px;font-weight:700}.next{font-size:.88rem}.foot-complete{justify-content:flex-start}.foot-complete #reset{margin-left:auto}
-@media(max-width:420px){.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.plan select{width:100%;padding-inline:7px}.plan button{grid-column:1/-1;justify-self:start;border-color:#d7e0da;background:white}.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.controls input{width:47px}.controls .action{font-size:.81rem;padding-inline:7px}.controls .sign{padding-inline:5px}}
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:6px}.headerlink{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;border-radius:9px;border:1px solid #a6b9d3;background:#fff;color:var(--accent);font-size:.83rem;font-weight:650;text-decoration:none}.headerlink:focus-visible{outline:3px solid #bc781c;outline-offset:2px}
+.plan{border-bottom:1px solid var(--line);padding:11px clamp(12px,3vw,22px);display:flex;align-items:end;gap:8px 10px;flex-wrap:wrap;background:#f3f6fb}.plan label{display:grid;gap:3px;font-size:.78rem;color:var(--muted)}.plan select{color:var(--ink);font-size:.88rem}.plan button{font-size:.85rem}.progress{font-weight:700;font-size:.89rem}.mode-caption{color:var(--muted);font-size:.79rem;margin-top:1px}.actions .sign{padding-inline:8px;font-weight:700}.next{font-size:.88rem}.foot-complete{justify-content:flex-start}.foot-complete #reset{margin-left:auto}
+@media(max-width:420px){.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.plan select{width:100%;padding-inline:7px}.plan button{grid-column:1/-1;justify-self:start;border-color:#d2dceb;background:white}.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.controls input{width:47px}.controls .action{font-size:.81rem;padding-inline:7px}.controls .sign{padding-inline:5px}}
+.apphead h1{color:#f8fbff}.apphead small,.privacy{color:#e0ebf8}.headerlink{background:#2d4f75;border-color:#a6b9d2;color:#f8fbff}.headerlink:hover{background:#3b628a}.quiet:disabled{color:#4c5e75}.work .side{background:#f5f8fc}.work .mathdone .side{background:#e5effc}.term:not(:disabled){background:#fff}
 </style>
 <main>
-<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v8</small><h1>一手ずつ、方程式</h1></div><a class="headerlink" href="./help.html">使い方</a></header>
+<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v9</small><h1>一手ずつ、方程式</h1></div><a class="headerlink" href="./help.html">使い方</a></header>
 <p id="preview" class="hint notice" role="status">式が表示されない場合は、ファイルをダウンロードして Chrome または Edge で開いてください。</p>
 <section class="work" aria-label="方程式の練習">
 <form class="plan" id="plan"><label>モード<select id="mode"><option value="100">順番に練習</option><option value="5">ランダム 5問</option><option value="10">ランダム 10問</option></select></label><label>単元<select id="unit"><option value="0">移項と整理</option><option value="1">分数の方程式</option><option value="2">負の数を含む式</option><option value="3">分母が異なる式</option><option value="all" disabled>全単元ミックス</option></select></label><button class="quiet" type="submit">始める</button></form>
