@@ -40,10 +40,13 @@ button:disabled{opacity:.48;cursor:default} .work{background:white;border:1px so
 .number-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}.num-cell{width:100%;min-width:0;padding:3px 1px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;gap:2px}
 .num-cell.done{background:#d9e9fa;border-color:#587ca5;color:#173b63;font-weight:700}.num-cell.done:hover{background:#c9e1fa}.num-cell .tick{font-size:.72rem}.list-summary{font-weight:700}.plainlink{font-size:.88rem}
 .work-nav{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:5px clamp(12px,3vw,22px);background:#f3f6fb;border-bottom:1px solid var(--line)}.work-nav button{min-height:44px}
+.return-mode{background:var(--white);color:var(--accent);border-color:#8498b3;font-size:.875rem;font-weight:700}
+.return-mode:hover{background:#e4edf8;border-color:var(--accent)}
+#exercise-home{margin-inline-start:auto}
 @media(max-width:360px){.number-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.menu-top select{max-width:163px}}
 </style>
 <main>
-<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v10</small><h1>一手ずつ、方程式</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
+<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v11</small><h1>一手ずつ、方程式</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
 <p id="preview" class="hint notice" role="status">式が表示されない場合は、ファイルをダウンロードして Chrome または Edge で開いてください。</p>
 <section id="home" class="menu-sheet" aria-labelledby="home-title">
 <h2 id="home-title" tabindex="-1">練習方法を選ぶ</h2><p class="muted">どちらから始める？</p>
@@ -52,7 +55,7 @@ button:disabled{opacity:.48;cursor:default} .work{background:white;border:1px so
 <button id="home-random" class="menu-choice" type="button"><strong>ランダムチャレンジ</strong><span>単元別・全単元ミックスで、5問か10問</span></button>
 </div></section>
 <section id="catalog" class="menu-sheet" aria-labelledby="catalog-title" hidden>
-<div class="menu-top"><button id="catalog-home" class="quiet" type="button">← 練習方法に戻る</button></div>
+<div class="menu-top"><button id="catalog-home" class="return-mode" type="button">← 練習方法に戻る</button></div>
 <h2 id="catalog-title" tabindex="-1">100問練習</h2>
 <div class="menu-top"><label>単元<select id="catalog-unit"><option value="0">移項と整理</option><option value="1">分数の方程式</option><option value="2">負の数を含む式</option><option value="3">分母が異なる式</option></select></label></div>
 <p class="list-summary" id="catalog-summary" aria-live="polite"></p><p class="muted" id="storage-notice" hidden>このブラウザーでは完了の印が残りません。</p>
@@ -61,11 +64,11 @@ button:disabled{opacity:.48;cursor:default} .work{background:white;border:1px so
 <div id="number-grid" class="number-grid" aria-label="問題番号一覧"></div>
 </section>
 <section id="random" class="menu-sheet" aria-labelledby="random-title" hidden>
-<div class="menu-top"><button id="random-home" class="quiet" type="button">← 練習方法に戻る</button></div>
+<div class="menu-top"><button id="random-home" class="return-mode" type="button">← 練習方法に戻る</button></div>
 <h2 id="random-title" tabindex="-1">ランダムチャレンジ</h2><p class="muted">出題する単元と問題数を選ぼう。</p>
 <form id="plan" class="mode-form"><label>単元<select id="unit"><option value="all">全単元ミックス</option><option value="0">移項と整理</option><option value="1">分数の方程式</option><option value="2">負の数を含む式</option><option value="3">分母が異なる式</option></select></label><label>問題数<select id="mode"><option value="5">5問</option><option value="10">10問</option></select></label><button class="primary" type="submit">始める</button></form></section>
 <section id="exercise" class="work" aria-label="方程式の練習" hidden>
-<div class="work-nav"><button id="exercise-back" class="quiet" type="button">← 問題一覧</button><button id="exercise-home" class="quiet" type="button">練習方法に戻る</button></div>
+<div class="work-nav"><button id="exercise-back" class="quiet" type="button">← 問題一覧</button><button id="exercise-home" class="return-mode" type="button">← 練習方法に戻る</button></div>
 <div class="top"><div><p id="progress" class="progress" aria-live="polite"></p><p id="mode-caption" class="mode-caption"></p></div><button id="undo" class="quiet" type="button">1つ前に戻す</button></div>
 <div class="stage"><div id="eq" class="math" aria-label="いまの式"></div>
 <div id="context" class="context"><p id="move-help" class="muted">項をタップして移項。同じ辺の同類項を2つ選んで整理。</p><p id="msg" class="message" role="status"></p></div></div>
