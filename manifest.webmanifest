@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "一手ずつ、方程式",
-  "short_name": "方程式練習",
+  "name": "方程式頑張ろうアプリ",
+  "short_name": "方程式頑張ろうアプリ",
   "description": "中学1年生向けに、方程式を一手ずつ変形して解く練習アプリ",
   "lang": "ja",
   "start_url": "./index.html",
