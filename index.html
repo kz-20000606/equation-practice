@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>方程式頑張ろうアプリ</title>
-<meta name="theme-color" content="#2d4f75"><meta name="apple-mobile-web-app-title" content="方程式頑張ろうアプリ"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#edf0ef"><meta name="apple-mobile-web-app-title" content="方程式頑張ろうアプリ"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}
 :root{color-scheme:light;--ink:#16263d;--muted:#465d79;--paper:#355371;--line:#d2dceb;--accent:#2d4f75;--soft:#eff4fa;--white:#fff}
@@ -46,9 +46,51 @@ button:disabled{opacity:.48;cursor:default} .work{background:white;border:1px so
 @media(max-width:360px){.number-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.menu-top select{max-width:163px}}
 .answer-box{flex-basis:100%;min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
 .answer-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}.answer-line input{width:108px}.answer-line label,.answer-line .sign{font-weight:700}.answer-box p{font-size:.875rem;margin-top:4px}.answer-box #answer-feedback{color:var(--ink);font-weight:650}
+
+/* Print-inspired sheet: the equation is ink on paper, not a row of cards. */
+:root{--ink:#1d2932;--muted:#4d606b;--paper:#edf0ef;--sheet:#fdfbf5;--line:#c7cdc9;--accent:#244762;--soft:#edf2f3;--white:#fff}
+.apphead h1{color:var(--ink)}
+.apphead small,.privacy{color:var(--muted)}
+button,input,select,.headerlink{border-radius:5px}
+.headerlink{color:var(--accent);background:transparent;border-color:#82939e}
+.headerlink:hover{color:var(--accent);background:#e3ebee}
+.work,.menu-sheet{background:var(--sheet);border-radius:7px;box-shadow:none}
+.menu-options{gap:0;border-block:1px solid var(--line)}
+.menu-choice{border:0;border-radius:0;background:none;color:var(--accent);padding:13px 32px 13px 8px;position:relative}
+.menu-choice+.menu-choice{border-top:1px solid var(--line)}
+.menu-choice::after{content:"›";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:1.35rem;font-weight:400}
+.menu-choice:hover,.num-cell:hover{background:var(--soft)}
+.menu-choice:focus-visible{outline-offset:-3px}
+.work-nav,.actions{background:transparent}
+.work-nav{padding-block:9px}
+.work-nav .quiet{padding-inline:2px}
+.return-mode{background:#fffef9;border-color:#82939e}
+.top{border-bottom:0;padding-bottom:2px}
+.stage{padding-top:12px;padding-bottom:20px}
+.exercise-instruction{font-weight:700;font-size:1.07rem}
+.math{gap:clamp(6px,2vw,14px);margin-top:9px;--math-row:94px}
+.work .side,.work .mathdone .side{background:transparent;border-radius:0;padding:0;min-height:var(--math-row);align-items:flex-end}
+.work .side:last-child{align-items:flex-start}
+.terms{font-size:clamp(27px,7vw,45px);min-height:var(--math-row);gap:2px;justify-content:flex-end}
+.side:last-child .terms{justify-content:flex-start}
+.term{min-width:44px;padding:3px clamp(2px,1.2vw,7px);border-radius:2px}
+.term:not(:disabled){background:transparent;border-color:transparent}
+.term:not(:disabled):hover{background:#edf2f3;border-color:transparent}
+.term[aria-pressed=true]:not(:disabled),.term[aria-pressed=true]:hover{color:var(--accent);background:transparent;border-color:transparent;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.equals{height:var(--math-row);font-size:clamp(24px,6vw,40px)}
+.context{text-align:center;margin-top:8px;min-height:40px}
+.hintBtn,#answer-toggle{font-weight:700}
+.hintBtn{background:#f1f4f2;border-color:#9baab2}
+#answer-toggle{border-color:#82939e;background:#fffef9}
+#answer-toggle:hover{background:var(--soft)}
+.actions #mul{background:#fff;color:var(--accent);border-color:#8498b3}
+.actions #mul:hover,.actions #div:hover{background:var(--soft)}
+.answer-box{border-radius:5px}
+@media(max-width:420px){.math{--math-row:82px}.stage{padding-inline:12px}.terms{font-size:clamp(25px,7.3vw,33px)}.term{padding-inline:3px}.work-nav{gap:4px}}
+@media(forced-colors:active){.term[aria-pressed=true]:not(:disabled){text-decoration:underline}}
 </style>
 <main>
-<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v13</small><h1>方程式頑張ろうアプリ</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
+<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v14</small><h1>方程式頑張ろうアプリ</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
 <p id="preview" class="hint notice" role="status">式が表示されない場合は、ファイルをダウンロードして Chrome または Edge で開いてください。</p>
 <section id="home" class="menu-sheet" aria-labelledby="home-title">
 <h2 id="home-title" tabindex="-1">練習方法を選ぶ</h2><p class="muted">どちらから始める？</p>
@@ -72,7 +114,7 @@ button:disabled{opacity:.48;cursor:default} .work{background:white;border:1px so
 <section id="exercise" class="work" aria-label="方程式の練習" hidden>
 <div class="work-nav"><button id="exercise-back" class="quiet" type="button">← 問題一覧</button><button id="exercise-home" class="return-mode" type="button">← 練習方法に戻る</button></div>
 <div class="top"><div><p id="progress" class="progress" aria-live="polite"></p><p id="mode-caption" class="mode-caption"></p></div><button id="undo" class="quiet" type="button">1つ前に戻す</button></div>
-<div class="stage"><div id="eq" class="math" aria-label="いまの式"></div>
+<div class="stage"><p class="exercise-instruction">方程式を解こう</p><div id="eq" class="math" aria-label="いまの式"></div>
 <div id="context" class="context"><p id="move-help" class="muted">項をタップして移項。同じ辺の同類項を2つ選んで整理。</p><p id="msg" class="message" role="status"></p></div></div>
 <div id="ops" class="actions"><label class="action-label" for="num">両辺の操作</label><div class="controls"><input id="num" type="text" inputmode="numeric" maxlength="5" placeholder="6" aria-label="かける数・割る数"><button id="sign" type="button" class="action sign" aria-label="入力した数の符号を切り替える">±</button><button id="mul" type="button" class="action primary">両辺にかける</button><button id="div" type="button" class="action">両辺を割る</button></div><button id="swap" class="quiet swap" type="button">両辺を入れ替える</button></div>
 <div class="foot" id="foot"><button id="next" class="primary next" type="button" hidden>次の問題</button><button id="hint" class="hintBtn" type="button">ヒントを見る</button><button id="answer-toggle" class="quiet" type="button" aria-controls="answer-form" aria-expanded="false">答えを入力</button><button id="reset" class="quiet" type="button">この問題をやり直す</button><p id="hinttext" class="hint" aria-live="polite" hidden></p><form id="answer-form" class="answer-box" hidden><div class="answer-line"><label for="answer" aria-label="x の値">x =</label><input id="answer" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" aria-describedby="answer-format"><button class="action sign" id="answer-sign" type="button" aria-label="答えの符号を切り替える">±</button><button class="action" type="submit">判定する</button></div><p id="answer-format" class="muted">整数・分数・小数で入力できます。</p><p id="answer-feedback" role="status"></p></form></div>
