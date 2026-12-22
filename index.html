@@ -93,7 +93,7 @@ button,input,select,.headerlink{border-radius:5px}
 @media(forced-colors:active){.term[aria-pressed=true]:not(:disabled){text-decoration:underline}}
 </style>
 <main>
-<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v15</small><h1>方程式頑張ろうアプリ</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
+<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v16</small><h1>方程式頑張ろうアプリ</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
 <p id="preview" class="hint notice" role="status">式が表示されない場合は、ファイルをダウンロードして Chrome または Edge で開いてください。</p>
 <section id="home" class="menu-sheet" aria-labelledby="home-title">
 <h2 id="home-title" tabindex="-1">練習方法を選ぶ</h2><p class="muted">どれから始める？</p>
@@ -105,7 +105,7 @@ button,input,select,.headerlink{border-radius:5px}
 <section id="catalog" class="menu-sheet" aria-labelledby="catalog-title" hidden>
 <div class="menu-top"><button id="catalog-home" class="return-mode" type="button">← 練習方法に戻る</button></div>
 <h2 id="catalog-title" tabindex="-1">100問練習</h2>
-<div class="menu-top"><label>単元<select id="catalog-unit"><option value="0">移項と整理</option><option value="1">分数の方程式</option><option value="2">負の数を含む式</option><option value="3">分母が異なる式</option></select></label></div>
+<div class="menu-top"><label>単元<select id="catalog-unit"><option value="0">基本の方程式</option><option value="1">分数の方程式</option><option value="2">負の数・符号の練習</option><option value="3">分母が異なる式</option></select></label></div>
 <p class="list-summary" id="catalog-summary" aria-live="polite"></p><p class="muted" id="storage-notice" hidden>このブラウザーでは完了の印が残りません。</p>
 <div class="list-actions"><button id="resume" class="primary" type="button">最初の未完了から</button></div>
 <p class="muted">✓ は解けた問題です。どの番号からでも始められます。</p>
@@ -114,7 +114,7 @@ button,input,select,.headerlink{border-radius:5px}
 <section id="random" class="menu-sheet" aria-labelledby="random-title" hidden>
 <div class="menu-top"><button id="random-home" class="return-mode" type="button">← 練習方法に戻る</button></div>
 <h2 id="random-title" tabindex="-1">ランダムチャレンジ</h2><p class="muted" id="challenge-instruction">出題する単元と問題数を選ぼう。</p>
-<form id="plan" class="mode-form"><label>単元<select id="unit"><option value="all">全単元ミックス</option><option value="0">移項と整理</option><option value="1">分数の方程式</option><option value="2">負の数を含む式</option><option value="3">分母が異なる式</option></select></label><label>問題数<select id="mode"><option value="5">5問</option><option value="10">10問</option></select></label><button class="primary" type="submit">始める</button></form></section>
+<form id="plan" class="mode-form"><label>単元<select id="unit"><option value="all">全単元ミックス</option><option value="0">基本の方程式</option><option value="1">分数の方程式</option><option value="2">負の数・符号の練習</option><option value="3">分母が異なる式</option></select></label><label>問題数<select id="mode"><option value="5">5問</option><option value="10">10問</option></select></label><button class="primary" type="submit">始める</button></form></section>
 <section id="exercise" class="work" aria-label="方程式の練習" hidden>
 <div class="work-nav"><button id="exercise-back" class="quiet" type="button">← 問題一覧</button><button id="exercise-home" class="return-mode" type="button">← 練習方法に戻る</button></div>
 <div class="top"><div><p id="progress" class="progress" aria-live="polite"></p><p id="mode-caption" class="mode-caption"></p><p id="timer" class="elapsed" role="timer" aria-live="off" hidden><span>経過</span> <span id="elapsed-time">0:00</span></p></div><button id="undo" class="quiet" type="button">1つ前に戻す</button></div>
@@ -167,7 +167,7 @@ function termLabel([x,n,d],i){return fmt([x,n,d],i,true)}
 if(typeof module!=="undefined")module.exports={T,scale,transpose,combine,problems,solved,hints,fmt};
 if(typeof document!=="undefined"){
  const $=id=>document.getElementById(id);
- const unitNames=["移項と整理","分数の方程式","負の数を含む式","分母が異なる式"];
+ const unitNames=["基本の方程式","分数の方程式","負の数・符号の練習","分母が異なる式"];
  const randomize=(items)=>{const out=items.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out;};
  function makeRun(count,unit){
   const take=(u,k)=>randomize(problems[u]).slice(0,k).map(e=>({u,e}));
