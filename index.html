@@ -101,15 +101,27 @@ button,input,select,.headerlink{border-radius:5px}
 .actions #mul:hover,.actions #div:hover{background:var(--soft)}
 .answer-box{border-radius:5px}
 @media(max-width:420px){.math{--math-row:82px}.stage{padding-inline:12px}.terms{font-size:clamp(25px,7.3vw,33px)}.term{padding-inline:3px}.work-nav{gap:4px}}
+/* Fit the whole equation to the available width; never wrap individual terms. */
+.math{grid-template-columns:max-content auto max-content;justify-content:safe center;align-items:center;gap:clamp(5px,1.2vw,10px);overflow-x:auto;overflow-y:hidden;padding:4px 3px;scrollbar-width:thin}
+.work .side,.work .side:last-child{position:relative;min-height:var(--math-row);align-items:center;max-width:none}
+.terms,.side:last-child .terms{flex-wrap:nowrap;justify-content:center;max-width:none;gap:2px;font-size:var(--fit-font,clamp(27px,7vw,45px))}
+.term{flex:0 0 auto;min-width:44px;min-height:44px;max-width:none;white-space:nowrap;overflow-wrap:normal;padding-inline:clamp(2px,.7vw,6px)}
+.frac{max-width:none;white-space:nowrap}
+.equals{font-size:var(--fit-font,clamp(27px,7vw,45px))}
+.math:has(.target:not([hidden])){padding-bottom:50px}
+.side .target{position:absolute;top:100%;left:0;white-space:nowrap}
+.side:last-child .target{left:auto;right:0}
+@media(max-width:420px){.terms,.side:last-child .terms{font-size:var(--fit-font,clamp(25px,7.3vw,33px))}.equals{font-size:var(--fit-font,clamp(25px,7.3vw,33px))}}
+@media(max-width:350px){.math{gap:4px;padding-inline:2px}.term{padding-inline:1px}}
 @media(forced-colors:active){.term[aria-pressed=true]:not(:disabled){text-decoration:underline}}
 </style>
 <main>
-<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v18</small><h1>方程式頑張ろうアプリ</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
+<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v19</small><h1>方程式頑張ろうアプリ</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
 <p id="preview" class="hint notice" role="status">式が表示されない場合は、ファイルをダウンロードして Chrome または Edge で開いてください。</p>
 <section id="home" class="menu-sheet" aria-labelledby="home-title">
 <h2 id="home-title" tabindex="-1">練習方法を選ぶ</h2><p class="muted">どれから始める？</p>
 <div class="menu-options">
-<button id="home-sequence" class="menu-choice" type="button"><strong>順番に練習</strong><span>各単元100問・200問。問題番号から始める</span></button>
+<button id="home-sequence" class="menu-choice" type="button"><strong>順番に練習</strong><span>各単元200問。問題番号から始める</span></button>
 <button id="home-random" class="menu-choice" type="button"><strong>ランダムチャレンジ</strong><span>単元別・全単元ミックスで、5問か10問</span></button>
 <button id="home-timed" class="menu-choice" type="button"><strong>タイムアタック</strong><span>ランダムな5問か10問。解き終わるまでの時間を計り、自己ベストに挑戦</span></button>
 </div></section>
@@ -315,6 +327,19 @@ if(typeof document!=="undefined"){
   if(!$("catalog").hidden)refreshCatalog();
  });
  let catalogUnit=0;
+ function fitEquation(){
+  const box=$("eq");
+  if(box.clientWidth===0)return;
+  box.style.removeProperty("--fit-font");
+  const row=box.querySelector(".terms");
+  if(!row)return;
+  let size=Math.floor(parseFloat(getComputedStyle(row).fontSize));
+  // The minimum still reads comfortably on phones; very long intermediate
+  // expressions scroll horizontally rather than splitting mathematically.
+  while(box.scrollWidth>box.clientWidth+1&&size>20){
+   box.style.setProperty("--fit-font",(--size)+"px");
+  }
+ }
  const isDone=({u,i})=>completed[u].has(i);
  const doneCount=group=>units[group].filter(isDone).length;
  const allGroupDone=group=>doneCount(group)===units[group].length;
@@ -354,6 +379,7 @@ if(typeof document!=="undefined"){
   $("undo").disabled=timerDone||(history.length===0&&accepted===null);$("hint").textContent=h===0?"ヒントを見る":h===1?"具体的な一手を見る":"ヒントを閉じる";
   $("hinttext").hidden=done||h===0;$("hinttext").textContent=!done&&h?hints(e,decimalMode())[h-1]:"";
   $("msg").textContent=msg;
+  fitEquation();
   if(focus)$(focus)?.focus();
  }
  function closeAnswer(){ $("answer-form").hidden=true;$("answer-toggle").setAttribute("aria-expanded","false");$("answer").value="";$("answer-feedback").textContent=""; }
@@ -368,6 +394,7 @@ if(typeof document!=="undefined"){
  function show(screen,focus){
   if(screen!=="exercise")stopTick();
   for(const k of ["home","catalog","random","exercise","results"])$(k).hidden=k!==screen;
+  if(screen==="exercise"){ $("eq").scrollLeft=0;fitEquation(); }
   if(focus)$(focus).focus();window.scrollTo(0,0);
  }
  function firstUnfinished(u){return units[u].findIndex(ref=>!isDone(ref));}
@@ -449,5 +476,12 @@ if(typeof document!=="undefined"){
  };
  $("mul").onclick=()=>apply(true);$("div").onclick=()=>apply(false);
  draw();$("preview").hidden=true;
+ if(typeof ResizeObserver==="function"){
+  let lastWidth=0;
+  new ResizeObserver(entries=>{
+   const width=entries[0].contentRect.width;
+   if(width!==lastWidth){lastWidth=width;fitEquation();}
+  }).observe($("eq"));
+ }else window.addEventListener("resize",fitEquation);
 }
 </script><script src="./pwa.js" defer></script></html>
