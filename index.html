@@ -36,7 +36,7 @@ button:disabled{opacity:.48;cursor:default} .work{background:white;border:1px so
 .menu-sheet{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(14px,3vw,24px);box-shadow:0 6px 24px #06102030}
 .menu-sheet h2{margin:0 0 7px;font-size:clamp(19px,4vw,26px)}.menu-sheet p{margin:0 0 10px}.menu-options{display:grid;gap:10px;margin-top:14px}.menu-choice{display:block;width:100%;text-align:left;padding:13px 15px;color:#173555;border:1px solid #a7b9d1;background:#f1f5fb;border-radius:12px}
 .menu-choice strong,.menu-choice span{display:block}.menu-choice span{font-size:.85rem;color:#465d79;margin-top:4px}.menu-choice:hover,.num-cell:hover{background:#e4edf8}
-.menu-top,.list-actions{display:flex;gap:7px 10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.menu-tool{min-height:44px}.menu-top label{display:flex;gap:8px;align-items:center;font-size:.88rem}.mode-form{display:flex;flex-wrap:wrap;align-items:end;gap:8px 10px}.mode-form label{display:grid;gap:4px;font-size:.85rem}.mode-form select{max-width:100%}
+.menu-top,.list-actions{display:flex;gap:7px 10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.menu-tool{min-height:44px}.menu-top label{display:flex;gap:8px;align-items:center;font-size:.88rem}.mode-form{display:grid;gap:16px}.mode-form fieldset{margin:0;padding:0;border:0;min-width:0}.mode-form legend{font-size:.88rem;font-weight:700;color:var(--muted);padding:0;margin-bottom:7px}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.choice-grid label{position:relative;display:block;min-width:0;cursor:pointer}.choice-grid input{position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}.choice-grid span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 4px;border:1px solid #82939e;border-radius:5px;background:#fffef9;color:var(--accent);font-size:clamp(.84rem,3.7vw,1rem);font-weight:650;text-align:center}.choice-grid label:hover span{background:var(--soft)}.choice-grid input:checked+span{background:var(--accent);color:white;border-color:var(--accent)}.choice-grid input:focus-visible+span{outline:3px solid #bc781c;outline-offset:2px}.mode-form>button{min-height:48px;font-weight:700}.mode-form .setup-best{margin-top:0}
 .number-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}.num-cell{width:100%;min-width:0;padding:3px 1px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;gap:2px}
 .num-cell.done{background:#d9e9fa;border-color:#587ca5;color:#173b63;font-weight:700}.num-cell.done:hover{background:#c9e1fa}.num-cell .tick{font-size:.72rem}.list-summary{font-weight:700}.plainlink{font-size:.88rem}
 .work-nav{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:5px clamp(12px,3vw,22px);background:#f3f6fb;border-bottom:1px solid var(--line)}.work-nav button{min-height:44px}
@@ -120,7 +120,7 @@ button,input,select,.headerlink{border-radius:5px}
 @media(forced-colors:active){.term[aria-pressed=true]:not(:disabled){text-decoration:underline}}
 </style>
 <main>
-<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v20</small><h1>方程式頑張ろうアプリ</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
+<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v21</small><h1>方程式頑張ろうアプリ</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
 <p id="preview" class="hint notice" role="status">式が表示されない場合は、ファイルをダウンロードして Chrome または Edge で開いてください。</p>
 <section id="home" class="menu-sheet" aria-labelledby="home-title">
 <h2 id="home-title" tabindex="-1">練習方法を選ぶ</h2><p class="muted">どれから始める？</p>
@@ -141,8 +141,20 @@ button,input,select,.headerlink{border-radius:5px}
 <section id="random" class="menu-sheet" aria-labelledby="random-title" hidden>
 <div class="menu-top"><button id="random-home" class="return-mode" type="button">← 練習方法に戻る</button></div>
 <h2 id="random-title" tabindex="-1">ランダムチャレンジ</h2><p class="muted" id="challenge-instruction">出題する単元と問題数を選ぼう。</p>
-<form id="plan" class="mode-form"><label>単元<select id="unit"><option value="all">全単元ミックス</option><option value="0">移項と整理</option><option value="1">小数の方程式</option><option value="2">分数の方程式</option></select></label><label>問題数<select id="mode"><option value="5">5問</option><option value="10">10問</option></select></label><button class="primary" type="submit">始める</button></form>
-<div id="setup-best" class="setup-best" hidden><span>ベストタイム</span><output id="setup-best-time" for="unit mode" aria-live="polite" aria-label="選択した単元・問題数のベストタイム">記録なし</output></div>
+<form id="plan" class="mode-form">
+<fieldset><legend>単元</legend><div class="choice-grid">
+<label><input type="radio" name="unit" id="unit-all" value="all" checked><span>全単元ミックス</span></label>
+<label><input type="radio" name="unit" id="unit-0" value="0"><span>移項と整理</span></label>
+<label><input type="radio" name="unit" id="unit-1" value="1"><span>小数の方程式</span></label>
+<label><input type="radio" name="unit" id="unit-2" value="2"><span>分数の方程式</span></label>
+</div></fieldset>
+<fieldset><legend>問題数</legend><div class="choice-grid">
+<label><input type="radio" name="mode" id="mode-5" value="5" checked><span>5問</span></label>
+<label><input type="radio" name="mode" id="mode-10" value="10"><span>10問</span></label>
+</div></fieldset>
+<div id="setup-best" class="setup-best" hidden><span>ベストタイム</span><output id="setup-best-time" for="unit-all unit-0 unit-1 unit-2 mode-5 mode-10" aria-live="polite" aria-label="選択した単元・問題数のベストタイム">記録なし</output></div>
+<button class="primary" type="submit">始める</button>
+</form>
 </section>
 <section id="exercise" class="work" aria-label="方程式の練習" hidden>
 <div class="work-nav"><button id="exercise-back" class="quiet" type="button">← 問題一覧</button><button id="exercise-home" class="return-mode" type="button">← 練習方法に戻る</button></div>
@@ -265,6 +277,8 @@ if(typeof document!=="undefined"){
  const bestPrefix="equation-practice:v2:best-centiseconds:";
  const sessionBests=new Map();
  const bestKey=(unit,count)=>bestPrefix+unit+":"+count;
+ const setupUnit=()=>$("plan").elements.unit.value;
+ const setupCount=()=>$("plan").elements.mode.value;
  function storedBest(key){
   const raw=localStorage.getItem(key);
   return raw!==null&&/^\d+$/.test(raw)&&Number.isSafeInteger(Number(raw))?Number(raw):Infinity;
@@ -272,7 +286,7 @@ if(typeof document!=="undefined"){
  function refreshSetupBest(){
   $("setup-best").hidden=!setupTimed;
   if(!setupTimed)return;
-  const key=bestKey($("unit").value,$("mode").value);
+  const key=bestKey(setupUnit(),setupCount());
   let best=sessionBests.get(key)??Infinity,readable=true;
   try{best=Math.min(best,storedBest(key));}catch(_){readable=false;}
   const out=$("setup-best-time");
@@ -453,11 +467,11 @@ if(typeof document!=="undefined"){
  $("catalog-unit").onchange=()=>{catalogUnit=Number($("catalog-unit").value);refreshCatalog();};
  $("resume").onclick=()=>{const i=firstUnfinished(catalogUnit);if(i>=0)start(100,catalogUnit,i);};
  $("exercise-back").onclick=()=>{if(runType===100){catalogUnit=chosenUnit;openCatalog();}else openChallenge(timed);};
- $("unit").onchange=$("mode").onchange=refreshSetupBest;
+ $("plan").addEventListener("change",refreshSetupBest);
  window.addEventListener("storage",ev=>{
-  if(!$("random").hidden&&setupTimed&&(ev.key===null||ev.key===bestKey($("unit").value,$("mode").value)))refreshSetupBest();
+  if(!$("random").hidden&&setupTimed&&(ev.key===null||ev.key===bestKey(setupUnit(),setupCount())))refreshSetupBest();
  });
- $("plan").onsubmit=ev=>{ev.preventDefault();const v=$("unit").value;start(Number($("mode").value),v==="all"?v:Number(v),0,setupTimed);};
+ $("plan").onsubmit=ev=>{ev.preventDefault();const v=setupUnit();start(Number(setupCount()),v==="all"?v:Number(v),0,setupTimed);};
  $("next").onclick=()=>{
   if(!finished())return;
   if(runType===100&&allGroupDone(chosenUnit)){catalogUnit=chosenUnit;openCatalog();return;}
