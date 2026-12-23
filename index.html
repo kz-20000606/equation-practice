@@ -92,6 +92,10 @@ button,input,select,.headerlink{border-radius:5px}
 .result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .result-actions button{flex:1 1 140px;min-height:48px;font-weight:650}
 .result-note{margin-top:10px!important}
+.setup-best{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-top:17px}
+.setup-best span:first-child{font-size:.88rem;font-weight:700;color:var(--muted)}
+.setup-best output{font-size:1.25rem;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.setup-best output[data-empty=true]{font-size:.88rem;font-weight:500;color:var(--muted)}
 .context{text-align:center;margin-top:8px;min-height:40px}
 .hintBtn,#answer-toggle{font-weight:700}
 .hintBtn{background:#f1f4f2;border-color:#9baab2}
@@ -116,7 +120,7 @@ button,input,select,.headerlink{border-radius:5px}
 @media(forced-colors:active){.term[aria-pressed=true]:not(:disabled){text-decoration:underline}}
 </style>
 <main>
-<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v19</small><h1>方程式頑張ろうアプリ</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
+<header class="apphead"><div><small>中学1年 数学　／　方程式練習 v20</small><h1>方程式頑張ろうアプリ</h1></div><a class="headerlink" href="./help.html" target="_blank" rel="noopener" aria-label="使い方（別タブ）">使い方</a></header>
 <p id="preview" class="hint notice" role="status">式が表示されない場合は、ファイルをダウンロードして Chrome または Edge で開いてください。</p>
 <section id="home" class="menu-sheet" aria-labelledby="home-title">
 <h2 id="home-title" tabindex="-1">練習方法を選ぶ</h2><p class="muted">どれから始める？</p>
@@ -137,7 +141,9 @@ button,input,select,.headerlink{border-radius:5px}
 <section id="random" class="menu-sheet" aria-labelledby="random-title" hidden>
 <div class="menu-top"><button id="random-home" class="return-mode" type="button">← 練習方法に戻る</button></div>
 <h2 id="random-title" tabindex="-1">ランダムチャレンジ</h2><p class="muted" id="challenge-instruction">出題する単元と問題数を選ぼう。</p>
-<form id="plan" class="mode-form"><label>単元<select id="unit"><option value="all">全単元ミックス</option><option value="0">移項と整理</option><option value="1">小数の方程式</option><option value="2">分数の方程式</option></select></label><label>問題数<select id="mode"><option value="5">5問</option><option value="10">10問</option></select></label><button class="primary" type="submit">始める</button></form></section>
+<form id="plan" class="mode-form"><label>単元<select id="unit"><option value="all">全単元ミックス</option><option value="0">移項と整理</option><option value="1">小数の方程式</option><option value="2">分数の方程式</option></select></label><label>問題数<select id="mode"><option value="5">5問</option><option value="10">10問</option></select></label><button class="primary" type="submit">始める</button></form>
+<div id="setup-best" class="setup-best" hidden><span>ベストタイム</span><output id="setup-best-time" for="unit mode" aria-live="polite" aria-label="選択した単元・問題数のベストタイム">記録なし</output></div>
+</section>
 <section id="exercise" class="work" aria-label="方程式の練習" hidden>
 <div class="work-nav"><button id="exercise-back" class="quiet" type="button">← 問題一覧</button><button id="exercise-home" class="return-mode" type="button">← 練習方法に戻る</button></div>
 <div class="top"><div><p id="progress" class="progress" aria-live="polite"></p><p id="mode-caption" class="mode-caption"></p><p id="timer" class="elapsed" role="timer" aria-live="off" hidden><span>経過</span> <span id="elapsed-time">0:00.00</span></p></div><button id="undo" class="quiet" type="button">1つ前に戻す</button></div>
@@ -258,12 +264,26 @@ if(typeof document!=="undefined"){
  }
  const bestPrefix="equation-practice:v2:best-centiseconds:";
  const sessionBests=new Map();
+ const bestKey=(unit,count)=>bestPrefix+unit+":"+count;
+ function storedBest(key){
+  const raw=localStorage.getItem(key);
+  return raw!==null&&/^\d+$/.test(raw)&&Number.isSafeInteger(Number(raw))?Number(raw):Infinity;
+ }
+ function refreshSetupBest(){
+  $("setup-best").hidden=!setupTimed;
+  if(!setupTimed)return;
+  const key=bestKey($("unit").value,$("mode").value);
+  let best=sessionBests.get(key)??Infinity,readable=true;
+  try{best=Math.min(best,storedBest(key));}catch(_){readable=false;}
+  const out=$("setup-best-time");
+  out.dataset.empty=String(!Number.isFinite(best));
+  out.textContent=Number.isFinite(best)?clockText(best):readable?"記録なし":"記録を確認できません";
+ }
  function recordBest(unit,count,cs){
-  const key=bestPrefix+unit+":"+count;
+  const key=bestKey(unit,count);
   let previous=sessionBests.get(key)??Infinity,saved=true,stored=Infinity;
   try{
-   const raw=localStorage.getItem(key);
-   if(raw!==null&&/^\d+$/.test(raw)&&Number.isSafeInteger(Number(raw)))stored=Number(raw);
+   stored=storedBest(key);
    previous=Math.min(previous,stored);
   }catch(_){saved=false;}
   const best=Math.min(previous,cs);
@@ -298,6 +318,7 @@ if(typeof document!=="undefined"){
   setupTimed=useTimer;
   $("random-title").textContent=useTimer?"タイムアタック":"ランダムチャレンジ";
   $("challenge-instruction").textContent=useTimer?"最初の問題が表示されると計測スタート。制限時間はありません。":"出題する単元と問題数を選ぼう。";
+  refreshSetupBest();
   show("random","random-title");
  }
  const finished=()=>accepted!==null||solved(e);
@@ -432,6 +453,10 @@ if(typeof document!=="undefined"){
  $("catalog-unit").onchange=()=>{catalogUnit=Number($("catalog-unit").value);refreshCatalog();};
  $("resume").onclick=()=>{const i=firstUnfinished(catalogUnit);if(i>=0)start(100,catalogUnit,i);};
  $("exercise-back").onclick=()=>{if(runType===100){catalogUnit=chosenUnit;openCatalog();}else openChallenge(timed);};
+ $("unit").onchange=$("mode").onchange=refreshSetupBest;
+ window.addEventListener("storage",ev=>{
+  if(!$("random").hidden&&setupTimed&&(ev.key===null||ev.key===bestKey($("unit").value,$("mode").value)))refreshSetupBest();
+ });
  $("plan").onsubmit=ev=>{ev.preventDefault();const v=$("unit").value;start(Number($("mode").value),v==="all"?v:Number(v),0,setupTimed);};
  $("next").onclick=()=>{
   if(!finished())return;
