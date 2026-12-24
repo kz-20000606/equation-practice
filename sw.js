@@ -1,8 +1,8 @@
 "use strict";
 const scope=self.registration.scope;
 const prefix="equation-practice-"+scope+"-";
-const cacheKey=prefix+"v22";
-const files=["./","./index.html","./help.html","./manifest.webmanifest","./pwa.js","./problem-bank.js","./icon-192.png","./icon-512.png","./icon-maskable.png","./apple-touch-icon.png"].map(path=>new URL(path,scope).href);
+const cacheKey=prefix+"v23";
+const files=["./","./index.html","./help.html","./manifest.webmanifest","./pwa.js","./problem-bank.js","./icon-v23-192.png","./icon-v23-512.png","./icon-v23-maskable.png","./apple-touch-icon-v23.png"].map(path=>new URL(path,scope).href);
 self.addEventListener("install",event=>event.waitUntil(caches.open(cacheKey).then(cache=>cache.addAll(files))));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
  for (const key of await caches.keys()) if(key.startsWith(prefix)&&key!==cacheKey) await caches.delete(key);
